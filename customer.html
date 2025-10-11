@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Details - Travel Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      margin:0;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      color:white;
+      padding:1rem 2rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .logo { font-size:1.5rem; font-weight:bold; }
+    nav a {
+      text-decoration:none;
+      color:white;
+      margin-left:1rem;
+      font-weight:500;
+    }
+    nav a:hover { color: #38bdf8; }
+
+    .container {
+      max-width: 700px;
+      margin: 3rem auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      animation: fadeInUp 0.8s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #1e293b;
+    }
+
+    input, select, textarea, button {
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    button.payment-btn {
+      background: #0284c7;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+    button.payment-btn:hover {
+      background: #0369a1;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.9);
+      color:white;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✈️ TravelProject</div>
+  <nav>
+    <a href="home.html"><i class="fas fa-home"></i> Home</a>
+    <a href="flight.html"><i class="fas fa-plane"></i> Flights</a>
+    <a href="hotel.html"><i class="fas fa-hotel"></i> Hotels</a>
+    <a href="holidays.html"><i class="fas fa-suitcase-rolling"></i> Holidays</a>
+    <a href="bus.html"><i class="fas fa-bus"></i> Bus</a>
+    <a href="cabs.html"><i class="fas fa-car"></i> Cabs</a>
+    <a href="train.html"><i class="fas fa-train"></i> Train</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Booking Details</h2>
+  <form id="bookingForm">
+    <div>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <div>
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required>
+    </div>
+    <div>
+      <label for="package">Selected Package</label>
+      <select id="package" name="package">
+        <option>Paris Tour</option>
+        <option>New York Holiday</option>
+        <option>Australia Adventure</option>
+        <option>Dubai Luxury</option>
+      </select>
+    </div>
+    <div>
+      <label for="travel-date">Travel Date</label>
+      <input type="date" id="travel-date" name="travel_date" required>
+    </div>
+    <div>
+      <label for="message">Additional Requests</label>
+      <textarea id="message" name="message" rows="4" placeholder="Any special requests..."></textarea>
+    </div>
+    <button type="submit" class="payment-btn">Submit Booking</button>
+  </form>
+</div>
+
+<div class="footer">
+  <p>© 2025 Travel Project. All Rights Reserved.</p>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const bookingData = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    package: document.getElementById("package").value,
+    travel_date: document.getElementById("travel-date").value,
+    message: document.getElementById("message").value
+  };
+
+  try {
+    const response = await fetch("http://localhost:5000/api/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(bookingData)
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert("✅ Booking saved successfully! Your ID: " + result.bookingId);
+      window.location.href = "payment.html"; // redirect to payment
+    } else {
+      alert("❌ Failed to save booking. Please try again.");
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    alert("⚠️ Error connecting to server.");
+  }
+});
+</script>
+
+</body>
+</html>

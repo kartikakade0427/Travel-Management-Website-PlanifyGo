@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotels - Travel Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "Inter", sans-serif; background:#f8fafc; color:#1e293b; }
+
+  /* Navbar */
+  header { background:#0f172a; color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+  header .logo { font-size:1.5rem; font-weight:bold; }
+  nav a { margin-left:1rem; text-decoration:none; color:white; font-weight:500; transition: color 0.3s; }
+  nav a:hover { color:#38bdf8; }
+  nav a.active { color:#facc15; }
+
+  /* Hero */
+  .hero { background: url('https://images.unsplash.com/photo-1542317854-0d3e422ff70f?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover; color:white; text-align:center; padding:5rem 2rem; position:relative; }
+  .hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); }
+  .hero-content { position:relative; z-index:1; }
+  .hero h2 { font-size:2.5rem; margin-bottom:1rem; }
+  .hero p { font-size:1.1rem; margin-bottom:1.5rem; }
+  .hero .btn { background:#facc15; color:#1e293b; padding:0.75rem 1.5rem; border-radius:8px; font-weight:600; text-decoration:none; transition: background 0.3s; }
+  .hero .btn:hover { background:#eab308; }
+
+  /* Search Form */
+  .search-form { background:white; padding:2rem; border-radius:12px; max-width:900px; margin:2rem auto; display:flex; flex-wrap:wrap; gap:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  .search-form select, .search-form button { padding:0.75rem; border-radius:8px; font-weight:bold; cursor:pointer; border:none; }
+  .search-form button { background:#0284c7; color:white; flex:1 1 100px; }
+  .search-form button:hover { background:#0369a1; }
+
+  /* Floating label animation */
+  .input-group { position: relative; flex:1 1 200px; }
+  .input-group input { width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; outline:none; transition: all 0.3s; }
+  .input-group label { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:1rem; pointer-events:none; transition: all 0.3s; background:white; padding:0 5px; }
+  .input-group input:focus + label,
+  .input-group input:not(:placeholder-shown) + label {
+    top:-10px;
+    left:10px;
+    font-size:0.8rem;
+    color:#0284c7;
+  }
+
+  /* Deals */
+  .deals { padding:3rem 2rem; text-align:center; }
+  .deals h3 { font-size:2rem; margin-bottom:2rem; }
+  .deal-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+  .card { background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.3s; opacity:0; }
+  .card:hover { transform:translateY(-5px); }
+  .card img { width:100%; height:180px; object-fit:cover; }
+  .card h4 { margin:1rem; font-size:1.2rem; }
+  .card p { margin:0 1rem 1rem; font-size:0.95rem; color:#475569; }
+
+  /* Animation */
+  @keyframes slideInRight {
+    from { opacity:0; transform:translateX(80px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+
+  .card.animate {
+    animation: slideInRight 1s ease forwards;
+  }
+
+  /* Footer */
+  footer { background:#0f172a; color:white; text-align:center; padding:1.5rem; margin-top:2rem; }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="logo">PlanifyGo</div>
+  <nav>
+    <a href="home.html">Home <i class="fa-solid fa-house"></i></a>
+    <a href="flight.html">Flights <i class="fa-solid fa-plane"></i></a>
+    <a href="hotel.html" class="active">Hotels <i class="fa-solid fa-hotel"></i></a>
+    <a href="holidays.html">Holidays <i class="fa-solid fa-suitcase-rolling"></i></a>
+    <a href="bus.html">Bus <i class="fa-solid fa-bus"></i></a>
+    <a href="train.html">Train <i class="fa-solid fa-train"></i></a>
+    <a href="cab.html">Cabs <i class="fa-solid fa-taxi"></i></a>
+    <a href="login.html">Login / Signup <i class="fa-solid fa-user"></i></a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" style="
+  background: url('images/hotel2.jpg') no-repeat center center;
+  background-size: cover;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  color: white;
+">
+  <div class="hero-content" style="position: relative; z-index: 1;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Find the Best Hotels</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Comfortable stays at the best prices worldwide.</p>
+    <a href="#deals" class="btn" style="
+      background: #facc15;
+      color: #1e293b;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    ">Explore Hotels</a>
+  </div>
+  <!-- Overlay -->
+  <div style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 0;
+  "></div>
+</section>
+
+<!-- Search Form -->
+<div class="search-form">
+  <div class="input-group">
+    <input type="text" placeholder=" " required>
+    <label>Destination</label>
+  </div>
+  <div class="input-group">
+    <input type="date" placeholder=" " required>
+    <label>Check-in</label>
+  </div>
+  <div class="input-group">
+    <input type="date" placeholder=" " required>
+    <label>Check-out</label>
+  </div>
+  <select>
+    <option>1 Room</option>
+    <option>2 Rooms</option>
+    <option>3 Rooms</option>
+  </select>
+  <button>Search</button>
+</div>
+
+<!-- Hotel Deals -->
+<section class="deals" id="deals">
+  <h3>Top Hotel Deals</h3>
+  <div class="deal-cards">
+    <div class="card"><img src="images/taj.jpg" alt="The Taj Mahal Palace, Mumbai"><h4>Taj Hotel Mumbai</h4><p>Luxury stay with 20% discount.</p></div>
+    <div class="card"><img src="images/jw.jpg" alt="Hotel New York"><h4>Jw Marriott Hotel</h4><p>Comfortable rooms starting $120/night.</p></div>
+    <div class="card"><img src="images/leela.jpg" alt="Hotel Maldives"><h4>Leela Hotel</h4><p>Beachfront resort with amazing views.</p></div>
+    <div class="card"><img src="images/rama.jpg" alt="Hotel Tokyo"><h4>Hotel Rama international</h4><p>Stay in the heart of Tokyo city.</p></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 PlanifyGo. All Rights Reserved.</p>
+</footer>
+
+<!-- Animation Script -->
+<script>
+  const cards = document.querySelectorAll('.deal-cards .card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // reset animation for re-trigger
+        entry.target.classList.remove("animate");
+        void entry.target.offsetWidth; // force reflow
+        entry.target.classList.add("animate");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

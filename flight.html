@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flights - TravelProject</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "Inter", sans-serif; background:#f8fafc; color:#1e293b; }
+
+  /* Navbar */
+  header { background:#0f172a; color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+  header .logo { font-size:1.5rem; font-weight:bold; }
+  nav { display:flex; gap:1rem; }
+  nav a { text-decoration:none; color:white; font-weight:500; display:flex; align-items:center; gap:5px; transition: color 0.3s; padding:0.25rem 0.5rem; }
+  nav a:hover { color:#38bdf8; }
+  nav a.active { color:#facc15; }
+
+  /* Hero Section */
+  .hero { 
+    background: url('images/flightbooking1.jpg') no-repeat center center/cover; 
+    color:white; 
+    text-align:center; 
+    padding:6rem 2rem; 
+    position:relative; 
+  }
+  .hero::after { 
+    content:''; 
+    position:absolute; 
+    top:0; left:0; 
+    width:100%; height:100%; 
+    background:rgba(0,0,0,0.4); 
+  }
+  .hero-content { position:relative; z-index:1; }
+  .hero h2 { font-size:3rem; margin-bottom:1rem; text-shadow:2px 2px 6px rgba(0,0,0,0.8); }
+  .hero p { font-size:1.2rem; margin-bottom:1.5rem; text-shadow:1px 1px 4px rgba(0,0,0,0.7); }
+
+  /* Search Form */
+  .search-form { background:white; padding:2rem; border-radius:12px; max-width:900px; margin:2rem auto; display:flex; flex-wrap:wrap; gap:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  .search-form input, .search-form select { padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; flex:1 1 200px; }
+  .search-form button { background:#0284c7; color:white; padding:0.75rem 1.5rem; border:none; border-radius:8px; cursor:pointer; font-weight:bold; }
+  .search-form button:hover { background:#0369a1; }
+
+  /* Deals Section */
+  .deals { padding:3rem 2rem; text-align:center; }
+  .deals h3 { font-size:2rem; margin-bottom:2rem; }
+  .deal-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+  .card { background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.3s; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-5px); }
+  .card img { width:100%; height:180px; object-fit:cover; }
+  .card h4 { margin:1rem; font-size:1.2rem; }
+  .card p { margin:0 1rem 1rem; font-size:0.95rem; color:#475569; flex-grow:1; }
+  .card button { margin: 0 1rem 1rem; padding:10px; background:#007bff; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s; }
+  .card button:hover { background:#0369a1; }
+
+  /* Footer */
+  footer { background:#0f172a; color:white; text-align:center; padding:1.5rem; margin-top:2rem; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="logo">✈️PlanifyGo</div>
+  <nav>
+    <a href="home.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="flight.html" class="active"><i class="fa-solid fa-plane"></i> Flights</a>
+    <a href="hotel.html"><i class="fa-solid fa-hotel"></i> Hotels</a>
+    <a href="bus.html"><i class="fa-solid fa-bus"></i> Buses</a>
+    <a href="cabs.html"><i class="fa-solid fa-taxi"></i> Cabs</a>
+    <a href="train.html"><i class="fa-solid fa-train"></i> Trains</a>
+    <a href="holidays.html"><i class="fa-solid fa-suitcase-rolling"></i> Holidays</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Book Your Flights ✈️</h2>
+    <p>Find the best deals for domestic and international flights.</p>
+  </div>
+</section>
+
+<!-- Search Section -->
+<div style="
+  background: url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+  padding: 60px 20px;
+  border-radius: 12px;
+">
+  <div class="search-form" style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; flex-wrap: wrap; gap: 15px; align-items: center; max-width: 1000px; margin: auto; font-family: Arial, sans-serif;">
+    <!-- Trip Type -->
+    <div style="width: 100%; display: flex; gap: 20px; margin-bottom: 10px;">
+      <label><input type="radio" name="trip" checked> One Way</label>
+      <label><input type="radio" name="trip"> Round Trip</label>
+      <label><input type="radio" name="trip"> Multi City</label>
+    </div>
+
+    <!-- From & To -->
+    <input type="text" placeholder="From" id="from">
+    <input type="text" placeholder="To" id="to">
+
+    <!-- Dates -->
+    <input type="date" id="departure">
+    <input type="date" id="return">
+
+    <!-- Travellers & Flight -->
+    <select id="travellers">
+      <option>1 Traveller</option>
+      <option>2 Travellers</option>
+      <option>3 Travellers</option>
+    </select>
+    <select id="flight">
+      <option selected disabled>Select Flight</option>
+      <option>IndiGo</option>
+      <option>Air India</option>
+      <option>SpiceJet</option>
+      <option>British Airways</option>
+      <option>Emirates</option>
+      <option>Qatar Airways</option>
+      <option>Singapore Airlines</option>
+      <option>United Airlines</option>
+      <option>Lufthansa</option>
+    </select>
+
+    <!-- Search Button -->
+    <button onclick="searchFlights()">SEARCH</button>
+  </div>
+
+  <!-- Results -->
+  <div id="results" style="max-width: 1000px; margin: 30px auto 0; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: none;"></div>
+</div>
+
+<!-- Flight Deals -->
+<section class="deals">
+  <h3>Top Flight Deals</h3>
+  <div class="deal-cards-wrapper">
+    <div class="deal-cards animate">
+      <div class="card"><img src="images/indigo.jpg" alt="IndiGo"><h4>IndiGo</h4><p>Save up to 20% on early bookings.</p><button onclick="bookFlight('IndiGo')">Book Now</button></div>
+      <div class="card"><img src="images/Emirates.jpg" alt="Emirates"><h4>Emirates</h4><p>Affordable flights from $299.</p><button onclick="bookFlight('Emirates')">Book Now</button></div>
+      <div class="card"><img src="images/airindia.jpg" alt="Air India"><h4>Air India</h4><p>Luxury deals including hotels.</p><button onclick="bookFlight('Air India')">Book Now</button></div>
+      <div class="card"><img src="images/british.jpg" alt="British Airways"><h4>British Airways</h4><p>Relaxing beach flights from $399.</p><button onclick="bookFlight('British Airways')">Book Now</button></div>
+      <div class="card"><img src="images/Qatar.jpg" alt="Qatar Airways"><h4>Qatar Airways</h4><p>Explore Japan with affordable fares.</p><button onclick="bookFlight('Qatar Airways')">Book Now</button></div>
+      <div class="card"><img src="images/singapore.jpg" alt="Singapore Airlines"><h4>Singapore Airlines</h4><p>Experience luxury travel from $350.</p><button onclick="bookFlight('Singapore Airlines')">Book Now</button></div>
+      <div class="card"><img src="images/united.jpg" alt="United Airlines"><h4>United Airlines</h4><p>Special fares across USA routes.</p><button onclick="bookFlight('United Airlines')">Book Now</button></div>
+      <div class="card"><img src="images/Lufthansa.jpg" alt="Lufthansa"><h4>Lufthansa Airlines</h4><p>Premium Europe trips from $420.</p><button onclick="bookFlight('Lufthansa')">Book Now</button></div>
+      <!-- Duplicate for continuous loop -->
+      <div class="card"><img src="images/indigo.jpg" alt="IndiGo"><h4>IndiGo</h4><p>Save up to 20% on early bookings.</p><button onclick="bookFlight('IndiGo')">Book Now</button></div>
+      <div class="card"><img src="images/Emirates.jpg" alt="Emirates"><h4>Emirates</h4><p>Affordable flights from $299.</p><button onclick="bookFlight('Emirates')">Book Now</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.deal-cards-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.deal-cards {
+  display: flex;
+  gap: 20px;
+  animation: slide 20s linear infinite;
+}
+
+.card {
+  min-width: 250px;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* adjust based on number of cards */
+}
+</style>
+
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Travel Project. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchFlights() {
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+  const departure = document.getElementById("departure").value;
+  const ret = document.getElementById("return").value;
+  const travellers = document.getElementById("travellers").value;
+  const flight = document.getElementById("flight").value;
+
+  if (!flight || flight === "Select Flight") {
+    alert("Please select a flight to search.");
+    return;
+  }
+
+  // Show search summary
+  const resultsDiv = document.getElementById("results");
+  resultsDiv.style.display = "block";
+  resultsDiv.innerHTML = `
+    <h3>Search Results</h3>
+    <p><strong>From:</strong> ${from || "Not specified"}</p>
+    <p><strong>To:</strong> ${to || "Not specified"}</p>
+    <p><strong>Departure:</strong> ${departure || "Not specified"}</p>
+    <p><strong>Return:</strong> ${ret || "Not specified"}</p>
+    <p><strong>Travellers:</strong> ${travellers}</p>
+    <p><strong>Flight:</strong> ${flight}</p>
+    <hr>
+    <p>Showing available flights only for <b>${flight}</b> ✈️</p>
+  `;
+
+  // Filter Top Flight Deals
+  const dealCards = document.querySelectorAll(".deal-cards .card");
+  dealCards.forEach(card => {
+    const airlineName = card.querySelector("h4").innerText;
+    if (airlineName.toLowerCase().includes(flight.toLowerCase())) {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  // Scroll smoothly to deals
+  document.querySelector(".deals").scrollIntoView({ behavior: "smooth" });
+}
+
+function bookFlight(flightName) {
+  const from = document.getElementById("from").value || "Not specified";
+  const to = document.getElementById("to").value || "Not specified";
+  const departure = document.getElementById("departure").value || "Not specified";
+  const ret = document.getElementById("return").value || "Not specified";
+  const travellers = document.getElementById("travellers").value;
+
+  const url = `payments/customer.html?flight=${encodeURIComponent(flightName)}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&departure=${encodeURIComponent(departure)}&return=${encodeURIComponent(ret)}&travellers=${encodeURIComponent(travellers)}`;
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>

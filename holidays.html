@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holidays - TravelProject</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "Inter", sans-serif; background:#f8fafc; color:#1e293b; }
+
+  /* Navbar */
+  header { background:#0f172a; color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+  header .logo { font-size:1.5rem; font-weight:bold; }
+  nav { display:flex; gap:1rem; }
+  nav a { text-decoration:none; color:white; font-weight:500; display:flex; align-items:center; gap:5px; transition: color 0.3s; padding:0.25rem 0.5rem; }
+  nav a:hover { color:#38bdf8; }
+  nav a.active { color:#facc15; }
+
+  /* Hero Section */
+  .hero { background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover; color:white; text-align:center; padding:5rem 2rem; position:relative; }
+  .hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); }
+  .hero-content { position:relative; z-index:1; }
+  .hero h2 { font-size:2.5rem; margin-bottom:1rem; }
+  .hero p { font-size:1.1rem; margin-bottom:1.5rem; }
+
+  /* Search Form */
+  .search-form { background:white; padding:2rem; border-radius:12px; max-width:900px; margin:2rem auto; display:flex; flex-wrap:wrap; gap:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  .search-form input, .search-form select { padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; flex:1 1 200px; }
+  .search-form button { background:#0284c7; color:white; padding:0.75rem 1.5rem; border:none; border-radius:8px; cursor:pointer; font-weight:bold; }
+  .search-form button:hover { background:#0369a1; }
+
+  /* Holiday Packages */
+  .deals { padding:3rem 2rem; text-align:center; }
+  .deals h3 { font-size:2rem; margin-bottom:2rem; }
+  .deal-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+  .card { background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.3s; }
+  .card:hover { transform:translateY(-5px); }
+  .card img { width:100%; height:180px; object-fit:cover; }
+  .card h4 { margin:1rem; font-size:1.2rem; }
+  .card p { margin:0 1rem 1rem; font-size:0.95rem; color:#475569; }
+
+  /* Footer */
+  footer { background:#0f172a; color:white; text-align:center; padding:1.5rem; margin-top:2rem; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="logo">✈️PlanifyGo</div>
+  <nav>
+    <a href="home.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="flight.html"><i class="fa-solid fa-plane"></i> Flights</a>
+    <a href="hotel.html"><i class="fa-solid fa-hotel"></i> Hotels</a>
+    <a href="bus.html"><i class="fa-solid fa-bus"></i> Buses</a>
+    <a href="cabs.html"><i class="fa-solid fa-taxi"></i> Cabs</a>
+    <a href="train.html"><i class="fa-solid fa-train"></i> Trains</a>
+    <a href="holidays.html" class="active"><i class="fa-solid fa-suitcase-rolling"></i> Holidays</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Explore Exciting Holiday Packages 🌴</h2>
+    <p>Choose from a variety of domestic and international holiday packages.</p>
+  </div>
+</section>
+
+<!-- Search Form -->
+<div class="search-form">
+  <input type="text" placeholder="Destination">
+  <input type="date" placeholder="Departure">
+  <input type="date" placeholder="Return">
+  <select>
+    <option>1 Traveler</option>
+    <option>2 Travelers</option>
+    <option>3 Travelers</option>
+  </select>
+  <button>Search</button>
+</div>
+
+<!-- Holiday Packages -->
+<section class="deals">
+  <h3>Best Holiday Deals</h3>
+  <div class="deal-cards">
+    <div class="card"><img src="images/Mahabaleshwar.jpg" alt="Australia"><h4>Mahabaleshwar</h4><p>Where the mist meets the mountains and the strawberries are always sweet!.</p></div>
+    <div class="card"><img src="images/kokan.jpg" alt="Bali"><h4>Konkan</h4><p>Living the calm coastal Kokan dream.</p></div>
+    <div class="card"><img src="images/goa.jpg" alt="Paris"><h4>Goa</h4><p>"Goa vibes," "Susegad state of mind," "Sun, sand, and sea.".</p></div>
+    <div class="card"><img src="images/Gokarna.jpg" alt="Maldives"><h4>Gokarna</h4><p> "Lost in the waves, found in Gokarna".</p></div>
+    <div class="card"><img src="images/hampi.jpg" alt="Switzerland"><h4>Hampi</h4><p>Can you feel the history echoing through these ancient stones? Hampi, you have my heart! ❤️ .</p></div>
+     <div class="card"><img src="images/ellora.jpg" alt="Ellora Caves"><h4>Ellora Caves</h4><p>located on the Aurangabad-Chalisgaon road at a distance of 30 km north-northwest of chh.Sambhajinagar, the district headquarters .</p></div>
+      <div class="card"><img src="images/manali.jpg" alt="Switzerland"><h4>Manali</h4><p>Living my mountain dream in Manali.</p></div>
+       <div class="card"><img src="images/raigad.jpg" alt="Switzerland"><h4>Raigad</h4><p>रायगड हा इतर लोकांसाठी फक्त
+किल्ला असू शकतो,
+पण आम्हा मराठी माणसांसाठी,
+हे पवित्र मंदिर आहे….</p></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Travel Project. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

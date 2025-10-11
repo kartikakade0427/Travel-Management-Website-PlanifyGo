@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Project - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: "soria", sans-serif; background:#f8fafc; color:#1e293b; }
+
+    /* Navbar */
+    header {
+      background:#0f172a; color:white; padding:1rem 2rem;
+      display:flex; justify-content:space-between; align-items:center;
+      position:sticky; top:0; z-index:1000;
+    }
+    .logo { font-size:1.5rem; font-weight:bold; }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; }
+    nav a {
+      text-decoration:none; color:white; font-weight:500;
+      padding:0.5rem 1rem; border-radius:8px; transition: all 0.3s;
+      display:flex; align-items:center; gap:0.3rem;
+    }
+    nav a:hover { background:#1e293b; color:#38bdf8; }
+    nav a.active { background:#facc15; color:#1e293b; }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      color:white; text-align:center; padding:5rem 2rem; position:relative;
+    }
+    .hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); }
+    .hero-content { position:relative; z-index:1; }
+    .hero h2 { font-size:2.5rem; margin-bottom:1rem; }
+    .hero p { font-size:1.1rem; margin-bottom:1.5rem; }
+    .hero .btn {
+      background:#facc15; color:#1e293b; padding:0.75rem 1.5rem;
+      border-radius:8px; font-weight:600; text-decoration:none; transition: background 0.3s;
+    }
+    .hero .btn:hover { background:#eab308; }
+
+    /* Search Form */
+    .search-form {
+      background: url('https://images.unsplash.com/photo-1502920917128-1aa500764b8e?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      background-blend-mode: overlay;
+      background-color: rgba(255,255,255,0.85);
+      padding:2rem; border-radius:12px;
+      max-width:900px; margin:2rem auto;
+      display:flex; flex-wrap:wrap; gap:1rem;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .search-form input, .search-form select {
+      padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px;
+      flex:1 1 200px; transition: all 0.3s;
+    }
+    .search-form input:focus, .search-form select:focus {
+      border-color:#0284c7; box-shadow:0 0 8px rgba(2,132,199,0.4); outline:none;
+    }
+    .search-form button {
+      background:#0284c7; color:white; padding:0.75rem 1.5rem;
+      border:none; border-radius:8px; cursor:pointer; font-weight:bold; transition: all 0.3s;
+    }
+    .search-form button:hover { background:#0369a1; transform:scale(1.05); }
+
+    /* Deals */
+    .deals { 
+      padding:3rem 2rem; text-align:center;
+      background: url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      background-attachment: fixed; background-size: cover; color: #fff;
+    }
+    .deals h3 { font-size:2rem; margin-bottom:2rem; color:#fff; }
+    .deal-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:2rem; }
+    .deal-tab {
+      padding:0.5rem 1rem; background:#e2e8f0; border-radius:8px;
+      cursor:pointer; font-weight:500; transition: all 0.3s;
+    }
+    .deal-tab.active, .deal-tab:hover { background:#0284c7; color:white; }
+
+    .deal-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+    .card { background:white; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.3s; }
+    .card:hover { transform:translateY(-5px); }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card h4 { margin:1rem; font-size:1.2rem; }
+    .card p { margin:0 1rem 1rem; font-size:0.95rem; color:#475569; }
+    .card .btn { display:inline-block; margin:0 1rem 1rem; background:#facc15; color:#1e293b; padding:0.5rem 1rem; border-radius:8px; text-decoration:none; font-weight:600; }
+    .card .btn:hover { background:#eab308; }
+
+    /* Footer */
+    footer { 
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      background-blend-mode: multiply;
+      background-color: rgba(15,23,42,0.9);
+      color:white; text-align:center; padding:1.5rem; margin-top:2rem;
+    }
+
+    /* Chatbot */
+    .chat-float {
+      position: fixed; bottom:20px; right:20px;
+      background:#0284c7; color:white;
+      border:none; padding:15px;
+      border-radius:50%; font-size:20px;
+      cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.3);
+      z-index:10001;
+    }
+    .chat-widget {
+      position: fixed; bottom: 80px; right: 20px;
+      width: 400px; max-height: 600px;
+      background: white; border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      display: none; flex-direction: column; z-index: 10000;
+    }
+    .chat-header {
+      background:#0284c7; color:white;
+      padding:10px; display:flex;
+      justify-content:space-between; align-items:center;
+      border-top-left-radius:12px; border-top-right-radius:12px;
+    }
+    .chat-body { 
+      flex: 1; 
+      padding: 10px; 
+      overflow-y: auto; 
+      font-size: 15px; 
+      line-height: 1.5;
+      max-height: 400px;
+    }
+    .chat-body .user-message {
+      background: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-width: 80%;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+    .chat-body .bot-message {
+      background: #0284c7;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-width: 80%;
+    }
+    .chat-input { display:flex; gap:5px; padding:10px; border-top:1px solid #ccc; }
+    .chat-input input[type="text"] {
+      flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px;
+    }
+    .chat-input button {
+      background:#0284c7; color:white;
+      border:none; padding:8px 12px; border-radius:8px; cursor:pointer;
+    }
+    .typing-indicator {
+      display: none;
+      color: #64748b;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="logo">✈️PlanifyGo</div>
+  <nav>
+    <a href="home.html" class="active"><i class="fas fa-home"></i> Home</a>
+    <a href="flight.html"><i class="fas fa-plane"></i> Flights</a>
+    <a href="hotel.html"><i class="fas fa-hotel"></i> Hotels</a>
+    <a href="holidays.html"><i class="fas fa-suitcase-rolling"></i> Holidays</a>
+    <a href="bus.html"><i class="fas fa-bus"></i> Bus</a>
+    <a href="cabs.html"><i class="fas fa-car"></i> Cabs</a>
+    <a href="train.html"><i class="fas fa-train"></i> Train</a>
+    <a href="login.html"><i class="fas fa-user"></i> Login</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Adventure Awaits – Let’s Go!</h2>
+    <a href="#deals" class="btn">Best Travel Deals for You</a>
+  </div>
+</section>
+
+<style>
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1200px;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d1d5db, #9ca3af, #e5e7eb, #d1d5db);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.search-form:hover {
+  transform: scale(1.02);
+}
+
+.search-form input,
+.search-form select {
+  flex: 1 1 220px;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  background: rgba(255,255,255,0.9);
+}
+
+.search-form input:focus,
+.search-form select:focus {
+  border-color: #6b7280; /* dim grey border */
+  box-shadow: 0 0 10px rgba(107,114,128,0.4);
+  background: #f9fafb;
+}
+
+.search-form button {
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: white;
+  background: linear-gradient(45deg, #6b7280, #4b5563, #6b7280);
+  background-size: 300% 300%;
+  animation: buttonGradient 8s ease infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.search-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+@keyframes buttonGradient {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+</style>
+<!-- Search Form -->
+<div class="search-form">
+  <form id="searchForm">
+    <input type="text" id="from" placeholder="From" required>
+    <input type="text" id="to" placeholder="To" required>
+    <input type="date" id="departure" required>
+    <input type="date" id="return">
+    <select id="passengers">
+      <option>1 Adult</option>
+      <option>2 Adults</option>
+      <option>3 Adults</option>
+    </select>
+    <select id="category">
+      <option value="flight.html">Flights</option>
+      <option value="hotel.html">Hotels</option>
+      <option value="bus.html">Buses</option>
+      <option value="cabs.html">Cabs</option>
+      <option value="train.html">Trains</option>
+    </select>
+
+    <!-- Centered Button -->
+    <div class="search-btn-container">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+</div>
+
+<style>
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 1200px;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 16px;
+
+  /* Background image with overlay */
+  background: url("images/travel1.jpg") no-repeat center center/cover; 
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.search-form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4); /* dim overlay */
+  border-radius: 16px;
+}
+
+.search-form form {
+  position: relative; /* bring inputs above overlay */
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.search-form input,
+.search-form select {
+  flex: 1 1 220px;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  background: rgba(255,255,255,0.9);
+}
+
+.search-btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+</style>
+
+<!-- Best Travel Deals -->
+<section class="deals" id="deals">
+  <h3>Budget-Friendly Adventures</h3>
+  <div class="deal-cards-container">
+    <!-- Flight Deals -->
+    <div class="deal-cards category" id="flights">
+      <div class="card">
+        <img src="images/flight1.jpg" alt="Paris">
+        <h4>Paris Flights</h4>
+        <p>Book early and save 20%.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/flight2.jpg" alt="New York">
+        <h4>New York Flights</h4>
+        <p>Affordable flights from $299.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/bus1.jpg" alt="Tokyo">
+        <h4>Tokyo Flights</h4>
+        <p>Fly to Japan starting at $799.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/car1.jpg" alt="London">
+        <h4>London Flights</h4>
+        <p>Save 15% on early bookings.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/hotel1.jpg" alt="Dubai">
+        <h4>Dubai Flights</h4>
+        <p>Non-stop flights starting $450.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/train1.jpg" alt="Sydney">
+        <h4>Sydney Flights</h4>
+        <p>Special deals from $999.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/holiday1.jpg" alt="Sydney">
+        <h4>Sydney Flights</h4>
+        <p>Special deals from $990.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/holiday2.jpg" alt="Sydney">
+        <h4>Sydney Flights</h4>
+        <p>Special deals from $990.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+      <div class="card">
+        <img src="images/trip1.jpg" alt="Sydney">
+        <h4>Sydney Flights</h4>
+        <p>Special deals from $990.</p>
+        <a href="payments/customer.html" class="btn">Book Now</a>
+      </div>
+    </div>
+
+    <!-- Travel Packages -->
+    <div class="deal-cards category" id="packages" style="display:none;">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Maldives">
+        <h4>Maldives Getaway</h4>
+        <p>Luxury package from $1200.</p>
+        <a href="payment.html?title=Maldives%20Getaway&price=$1200" class="btn">Book Now</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Switzerland">
+        <h4>Switzerland Tour</h4>
+        <p>7 Days package from $2500.</p>
+        <a href="payment.html?title=Switzerland%20Tour&price=$2500" class="btn">Book Now</a>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="Thailand">
+        <h4>Thailand Adventure</h4>
+        <p>5 Nights package from $899.</p>
+        <a href="payment.html?title=Thailand%20Adventure&price=$899" class="btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h4>PlanifyGo</h4>
+      <p>TravelProject – All Your Travel Needs in One Place.
+From budget flights to luxury stays, from quick cab rides to scenic train journeys, TravelProject is your all-in-one solution for seamless travel planning. We partner with trusted providers to bring you secure bookings, unbeatable deals, and flexible options for every type of traveler.
+Our mission is simple: to connect people with places, effortlessly. Whether you’re traveling across cities or continents, TravelProject ensures your journey starts with confidence and convenience.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>🏠 N-8 Cidco chhtrapati sambhajinagar/p>
+      <p>📞 +91 8010206923</p>   
+      <p>📞 +91 9359010047</p>
+      <p>📞 +91 9743090447</p>
+      <p>✉️ PlanifyGo@gmail.com</p>
+    </div>
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+      <a href="https://wa.me/918010206923"><i class="fab fa-whatsapp"></i> WhatsApp</a><br>
+      <a href="https://www.linkedin.com/in/kartik-akade-a04601280?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PlanifyGo. All Rights Reserved.</p>
+  </div>
+</footer>
+<style>
+footer {
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+  background-blend-mode: multiply;
+  background-color: rgba(15,23,42,0.9);
+  color: white; 
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-container div {
+  flex: 1 1 200px;
+}
+
+.footer-container h4 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.footer-container p, 
+.footer-container a {
+  font-size: 0.9rem;
+  color: #f1f5f9;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.footer-container a i {
+  margin-right: 0.5rem;
+}
+
+.footer-container a:hover {
+  color: #facc15;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 1rem;
+}
+</style>
+
+
+<!-- Chatbot Widget -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header">
+    <span>🤖PlanifyGo Assistant</span>
+    <button onclick="toggleChat()">✖</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="typing-indicator" id="typingIndicator">Travel Assistant is typing...</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Ask me anything about travel..." onkeypress="handleKeyPress(event)">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<!-- Floating Button -->
+<button class="chat-float" onclick="toggleChat()">
+  <i class="fas fa-robot"></i>
+</button>
+
+<!-- Logout Button -->
+<div style="text-align:center; margin:2rem 0;">
+  <button id="logoutBtn" style="
+    padding:0.75rem 1.5rem; 
+    border:none; 
+    border-radius:12px; 
+    background:#facc15; 
+    color:#1e293b; 
+    font-weight:600; 
+    cursor:pointer;
+    transition: all 0.3s;
+  ">Logout</button>
+</div>
+
+<script>
+  // Gemini AI API Configuration
+  const GEMINI_API_KEY = "AIzaSyCHfOTc4cvyvq-lBs6etmzWrwuhmtOKreI";
+  const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+  // Chatbot functionality
+  function toggleChat() {
+    const widget = document.getElementById("chatWidget");
+    widget.style.display = widget.style.display === "flex" ? "none" : "flex";
+    
+    // Auto-focus on input when opening
+    if (widget.style.display === "flex") {
+      setTimeout(() => {
+        document.getElementById("userInput").focus();
+      }, 100);
+    }
+  }
+
+  function handleKeyPress(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chatBody = document.getElementById("chatBody");
+    const typingIndicator = document.getElementById("typingIndicator");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    // Add user message to chat
+    const userMessageDiv = document.createElement("div");
+    userMessageDiv.className = "user-message";
+    userMessageDiv.innerHTML = `<b>You:</b> ${message}`;
+    chatBody.appendChild(userMessageDiv);
+
+    // Clear input
+    input.value = "";
+
+    // Show typing indicator
+    typingIndicator.style.display = "block";
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    try {
+      // Prepare the request to Gemini API
+      const requestBody = {
+        contents: [{
+          parts: [{
+            text: `You are a travel assistant for PlanifyGo, a comprehensive travel booking platform. 
+            Please provide helpful, concise travel advice and information. 
+            Focus on flights, hotels, holiday packages, buses, cabs, and trains.
+            Be friendly and informative. Keep responses under 200 words.
+            
+            User question: ${message}`
+          }]
+        }]
+      };
+
+      // Send request to Gemini API
+      const response = await fetch(GEMINI_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      if (!response.ok) {
+        throw new Error(`API request failed with status ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      // Extract the response text
+      let reply = "I'm sorry, I couldn't process your request. Please try again.";
+      if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+        reply = data.candidates[0].content.parts[0].text;
+      }
+
+      // Hide typing indicator
+      typingIndicator.style.display = "none";
+
+      // Add bot response to chat
+      const botMessageDiv = document.createElement("div");
+      botMessageDiv.className = "bot-message";
+      botMessageDiv.innerHTML = `<b>Travel Assistant:</b> ${reply}`;
+      chatBody.appendChild(botMessageDiv);
+
+    } catch (error) {
+      // Hide typing indicator
+      typingIndicator.style.display = "none";
+      
+      // Show error message
+      const errorMessageDiv = document.createElement("div");
+      errorMessageDiv.className = "bot-message";
+      errorMessageDiv.innerHTML = `<b>Travel Assistant:</b> I'm having trouble connecting right now. Please try again later.`;
+      chatBody.appendChild(errorMessageDiv);
+      
+      console.error("Error contacting Gemini API:", error);
+    }
+
+    // Scroll to bottom of chat
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  // Search form functionality
+  const searchForm = document.getElementById('searchForm');
+  searchForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const categorySelect = document.getElementById('category');
+    const selectedPage = categorySelect.value;
+    window.location.href = selectedPage;
+  });
+
+  // Deal tabs functionality
+  function showCategory(categoryId) {
+    const categories = document.querySelectorAll('.category');
+    categories.forEach(cat => cat.style.display = 'none');
+    document.getElementById(categoryId).style.display = 'grid';
+    
+    const tabs = document.querySelectorAll('.deal-tab');
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Logout functionality
+  const logoutBtn = document.getElementById("logoutBtn");
+  logoutBtn.addEventListener("click", function() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+
+  // Show user name if logged in
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (user) {
+    logoutBtn.innerText = `Logout (${user.name})`;
+  }
+
+  // Add initial welcome message to chatbot
+  document.addEventListener('DOMContentLoaded', function() {
+    const chatBody = document.getElementById("chatBody");
+    const welcomeMessage = document.createElement("div");
+    welcomeMessage.className = "bot-message";
+    welcomeMessage.innerHTML = `<b>Travel Assistant:</b> Hello! I'm your travel assistant. How can I help you with your travel plans today?`;
+    chatBody.appendChild(welcomeMessage);
+  });
+</script>
+</body>
+</html>

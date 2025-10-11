@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Booking - Travel Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "Inter", sans-serif; background:#f8fafc; color:#1e293b; }
+
+  /* Navbar */
+  header { background:#0f172a; color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+  .logo { font-size:1.5rem; font-weight:bold; }
+  nav a { margin-left:1rem; text-decoration:none; color:white; font-weight:500; transition: color 0.3s; }
+  nav a:hover { color:#38bdf8; }
+  nav a.active { color:#facc15; }
+
+  /* Hero Section */
+  .hero { background: url('images/busbackground.jpg') no-repeat center center/cover; color:white; text-align:center; padding:5rem 2rem; position:relative; }
+  .hero::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); }
+  .hero-content { position:relative; z-index:1; }
+  .hero h2 { font-size:2.5rem; margin-bottom:1rem; }
+  .hero p { font-size:1.1rem; margin-bottom:1.5rem; }
+
+  /* Search Form */
+  .search-form { background:white; padding:2rem; border-radius:12px; max-width:900px; margin:2rem auto; display:flex; flex-wrap:wrap; gap:1rem; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  .search-form input, .search-form select { padding:0.75rem; border:1px solid #cbd5e1; border-radius:8px; flex:1 1 200px; }
+  .search-form button { background:#0284c7; color:white; padding:0.75rem 1.5rem; border:none; border-radius:8px; cursor:pointer; font-weight:bold; }
+  .search-form button:hover { background:#0369a1; }
+
+  /* Deals Section */
+  .deals { padding:3rem 2rem; text-align:center; }
+  .deals h3 { font-size:2rem; margin-bottom:2rem; }
+  .deal-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+  .card { 
+    background:white; 
+    border-radius:12px; 
+    box-shadow:0 4px 12px rgba(0,0,0,0.1); 
+    overflow:hidden; 
+    transition:transform 0.3s; 
+    opacity: 0; /* Hidden until visible */
+  }
+  .card:hover { transform:scale(1.05); }
+  .card img { width:100%; height:180px; object-fit:cover; }
+  .card h4 { margin:1rem; font-size:1.2rem; }
+  .card p { margin:0 1rem 1rem; font-size:0.95rem; color:#475569; }
+
+  /* Continuous Left-Right Animation */
+  @keyframes slideLeftRight {
+    0%   { transform: translateX(-20px); }
+    50%  { transform: translateX(20px); }
+    100% { transform: translateX(-20px); }
+  }
+
+  .animate-card {
+    animation: slideLeftRight 3s ease-in-out infinite;
+    opacity: 1 !important;
+  }
+
+  /* Footer */
+  footer { background:#0f172a; color:white; text-align:center; padding:1.5rem; margin-top:2rem; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="logo">🚌PlanifyGo</div>
+  <nav>
+    <a href="home.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="flight.html"><i class="fa-solid fa-plane"></i> Flights</a>
+    <a href="hotel.html"><i class="fa-solid fa-hotel"></i> Hotels</a>
+    <a href="bus.html" class="active"><i class="fa-solid fa-bus"></i> Buses</a>
+    <a href="holidays.html"><i class="fa-solid fa-suitcase-rolling"></i> Holidays</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Book Your Bus Tickets</h2>
+    <p>Find comfortable and affordable bus journeys for all destinations.</p>
+  </div>
+</section>
+
+<!-- Search Form -->
+<div class="search-form">
+  <input type="text" placeholder="From">
+  <input type="text" placeholder="To">
+  <input type="date" placeholder="Departure">
+  <select>
+    <option>1 Passenger</option>
+    <option>2 Passengers</option>
+    <option>3 Passengers</option>
+  </select>
+  <button>Search</button>
+</div>
+
+<!-- Bus Deals -->
+<section class="deals">
+  <h3>Top Bus Deals</h3>
+  <div class="deal-cards">
+    <div class="card"><img src="images/bus2.jpg" alt="City Bus"><h4>Humsafar travels</h4><p>Comfortable city travel at affordable prices.</p></div>
+    <div class="card"><img src="images/bus3.jpg" alt="Express Bus"><h4>Amrut travels</h4><p>Fast intercity buses with premium facilities.</p></div>
+    <div class="card"><img src="images/bus4.jpg" alt="Luxury Bus"><h4>Krishna travels</h4><p>Premium coaches for long journeys.</p></div>
+    <div class="card"><img src="images/bus5.jpg" alt="Night Bus"><h4>Himalaya travels</h4><p>Overnight journeys with comfortable seating.</p></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 PlanifyGo. All Rights Reserved.</p>
+</footer>
+
+<!-- Scroll Animation Script -->
+<script>
+  const cards = document.querySelectorAll('.deal-cards .card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-card"); // start loop animation
+      } else {
+        entry.target.classList.remove("animate-card"); // reset when out of view
+      }
+    });
+  }, { threshold: 0.3 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
