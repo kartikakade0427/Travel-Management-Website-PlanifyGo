@@ -21,7 +21,7 @@ It combines an elegant front-end design with a robust Node.js backend and MySQL 
 
 ## 🧑‍💻 Author
 **Kartik Akade**  
-🌐 [LinkedIn](https://www.linkedin.com/in/kartik-akade-a0460128)  
+🌐 [LinkedIn](https://www.linkedin.com/in/kartik-akade-a04601280)  
 💻 [GitHub](https://github.com/kartikakade0427)  
 ✉️ [kartikakade@gmail.com](mailto:kartikakade@gmail.com)
 
