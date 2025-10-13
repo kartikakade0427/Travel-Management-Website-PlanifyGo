@@ -1,7 +1,7 @@
 Hi there 👋
 
 🌍 Travel Management Website – PlanifyGo
-✈️ Overview
+✈️ Overview..
 
 PlanifyGo is a full-stack travel management platform that allows users to search, book, and manage trips seamlessly.
 It combines an elegant front-end design with a robust Node.js backend and MySQL database to deliver a smooth travel planning experience.
