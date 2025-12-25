@@ -27,14 +27,14 @@ db.connect(err => {
 });
 
 // ====================== GOOGLE GEMINI SETUP ======================
-const genAI = new GoogleGenerativeAI("AIzaSyCHfOTc4cvyvq-lBs6etmzWrwuhmtOKreI"); 
+const genAI = new GoogleGenerativeAI("key"); 
 const model = genAI.getGenerativeModel({ model: "gemini-pro" });
 const visionModel = genAI.getGenerativeModel({ model: "gemini-pro-vision" });
 
 // ====================== TWILIO SETUP ======================
-const ACCOUNT_SID = 'AC9b5ed03afedb6060426c925002471e60';
-const AUTH_TOKEN = '0371d788c20e277460524ab5109d787e';
-const FROM_NUMBER = '+19733709550'; // Your Twilio phone number
+const ACCOUNT_SID = '?';
+const AUTH_TOKEN = '?';
+const FROM_NUMBER = '?'; // Your Twilio phone number
 const client = twilio(ACCOUNT_SID, AUTH_TOKEN); // Only declare once
 
 // ====================== USER AUTH APIs ======================
@@ -145,3 +145,4 @@ app.post('/api/send-sms', async (req, res) => {
 // ====================== START SERVER ======================
 const PORT = 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+
